@@ -212,11 +212,11 @@ export const experience = {
     },
     {
       title: "Django → FastAPI",
-      tech: "Solution design · architecture review · DigitalOcean / IaC",
+      tech: "Integration layer · migration · DigitalOcean / IaC",
       blocks: [
         {
           type: "p",
-          text: "Led the design of solutions and features for the Django to FastAPI transition, reviewing implementations for architectural soundness.",
+          text: "Contributed to the move from Django to FastAPI by porting the accounting integration layer from Django to FastAPI.",
         },
         { type: "note", text: "Took over ownership of the DigitalOcean / IaC platform." },
       ],
@@ -360,7 +360,7 @@ export const skills = [
   {
     label: "Integrations",
     items:
-      "Xero · QuickBooks Online · FreeAgent · Sage · Nango · Clerk · Inngest · OAuth · Webhooks · Rate-limit-aware workflows",
+      "Xero · QuickBooks Online · FreeAgent · Sage · Nango · OAuth · Webhooks · Rate-limit-aware workflows",
   },
 ];
 
