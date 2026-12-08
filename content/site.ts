@@ -139,20 +139,6 @@ export const experience = {
       ],
     },
     {
-      title: "Full stack and multi-tenancy",
-      tech: "Node.js · React / Next.js · Supabase · Clerk · Inngest",
-      blocks: [
-        {
-          type: "p",
-          text: "Built full-stack features in Node.js and React/Next.js alongside the Python backend, integrating Supabase, Clerk and Inngest. Designed and built the multi-tenant data model and permissions: practice owners as tenants, their firms and team members underneath, tenant-scoped queries and per-member access.",
-        },
-        {
-          type: "note",
-          text: "Customers reported spending 30–40% less time per client after onboarding.",
-        },
-      ],
-    },
-    {
       title: "Performance",
       tech: "Profiling · C7 instances · workers · Redis · database",
       blocks: [
