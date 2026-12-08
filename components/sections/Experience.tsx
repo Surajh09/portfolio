@@ -47,6 +47,7 @@ export default function Experience({ index }: { index: string }) {
         </div>
         <p className="label whitespace-nowrap text-ink-mute">{role.dates}</p>
       </header>
+      {role.note && <p className="mt-4 max-w-[40em] text-[15px] text-ink-soft">{role.note}</p>}
 
       <div>
         {cases.map((study, i) => (
@@ -54,13 +55,18 @@ export default function Experience({ index }: { index: string }) {
         ))}
       </div>
 
-      <header className="mt-14 flex flex-col gap-1.5 border-t border-line pt-4 md:flex-row md:justify-between md:gap-6">
-        <div>
-          <h3 className="text-base font-semibold">{earlier.company}</h3>
-          <p className="mt-0.5 max-w-[32em] text-sm text-ink-soft">{earlier.title}</p>
-        </div>
-        <p className="label whitespace-nowrap text-ink-mute">{earlier.dates}</p>
-      </header>
+      <div className="mt-14 grid gap-5 border-t border-line pt-4">
+        <p className="label text-ink-mute">Internships</p>
+        {earlier.map((job) => (
+          <header key={job.company} className="flex flex-col gap-1.5 md:flex-row md:justify-between md:gap-6">
+            <div>
+              <h3 className="text-base font-semibold">{job.company}</h3>
+              <p className="mt-0.5 max-w-[32em] text-sm text-ink-soft">{job.title}</p>
+            </div>
+            <p className="label whitespace-nowrap text-ink-mute">{job.dates}</p>
+          </header>
+        ))}
+      </div>
     </Section>
   );
 }

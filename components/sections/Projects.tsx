@@ -3,7 +3,7 @@ import ForgeDiagram from "@/components/diagrams/ForgeDiagram";
 import { projects, sectionLabels } from "@/content/site";
 
 export default function Projects({ index }: { index: string }) {
-  const { forge, nexus, lab } = projects;
+  const { forge, nexus, lab, extras } = projects;
   return (
     <Section id="projects" index={index} label={sectionLabels.projects}>
       <div className="grid gap-4">
@@ -22,6 +22,25 @@ export default function Projects({ index }: { index: string }) {
             </p>
             <p className="max-w-[36em] text-[15px] text-on-ink-soft">{forge.body}</p>
             <p className="font-mono text-[12px] leading-relaxed text-on-ink-mute">{forge.tech}</p>
+            <ul className="grid max-w-[36em] list-disc gap-1.5 pl-5 text-[14.5px] text-on-ink-soft">
+              {forge.details.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+            <p className="font-mono text-[12px] leading-relaxed text-on-ink-mute">{forge.stack}</p>
+            <div className="flex flex-wrap gap-2">
+              {forge.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-ground px-4 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-red hover:text-on-ink"
+                >
+                  {l.label} ↗
+                </a>
+              ))}
+            </div>
             <ul aria-label="Key concepts" className="flex flex-wrap gap-2">
               {forge.terms.map((term) => (
                 <li
@@ -57,6 +76,15 @@ export default function Projects({ index }: { index: string }) {
             <p className="font-mono text-[12px] leading-relaxed text-ink-mute">{lab.tech}</p>
           </div>
         </article>
+        {extras.map((x) => (
+          <article key={x.title} className="widget grid gap-2 p-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-x-8 md:p-7">
+            <h3 className="text-base font-semibold tracking-tight">{x.title}</h3>
+            <div className="grid max-w-[34em] gap-2">
+              <p className="text-[15px] text-ink-soft">{x.body}</p>
+              <p className="font-mono text-[12px] leading-relaxed text-ink-mute">{x.tech}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </Section>
   );
